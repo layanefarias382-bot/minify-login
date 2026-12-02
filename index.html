@@ -7,131 +7,194 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:Inter,system-ui,sans-serif;
+    font-family:'Google Sans',Roboto,Arial,sans-serif;
     min-height:100vh;
-    background:#0a0a0a;
+    background:#fff;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
     padding:24px;
   }
-  .logo{
-    font-size:28px;
-    font-weight:700;
-    color:#fff;
-    letter-spacing:-1px;
-    margin-bottom:36px;
-    text-align:center;
-  }
-  .logo span{color:#7c5cfc}
   .card{
-    background:#111;
-    border:1px solid #222;
-    border-radius:16px;
-    padding:36px 32px;
+    border:1px solid #dadce0;
+    border-radius:8px;
+    padding:48px 40px 36px;
     width:100%;
-    max-width:380px;
+    max-width:450px;
+  }
+  .logo{
+    text-align:center;
+    margin-bottom:16px;
+  }
+  .logo svg{width:40px;height:40px}
+  .logo-text{
+    font-size:22px;
+    font-weight:400;
+    color:#202124;
+    text-align:center;
+    margin-bottom:16px;
   }
   h1{
-    font-size:20px;
-    font-weight:600;
-    color:#fff;
-    margin-bottom:6px;
+    font-size:24px;
+    font-weight:400;
+    color:#202124;
+    text-align:center;
+    margin-bottom:8px;
   }
   .sub{
+    font-size:16px;
+    color:#202124;
+    text-align:center;
+    margin-bottom:32px;
+  }
+  .sub span{
     font-size:14px;
-    color:#666;
-    margin-bottom:28px;
-  }
-  label{
+    color:#5f6368;
     display:block;
-    font-size:13px;
-    color:#888;
-    margin-bottom:6px;
-  }
-  input{
-    width:100%;
-    padding:12px 14px;
-    background:#1a1a1a;
-    border:1px solid #2a2a2a;
-    border-radius:10px;
-    color:#fff;
-    font-size:15px;
-    outline:none;
-    transition:border-color .2s;
-    margin-bottom:18px;
-  }
-  input:focus{border-color:#7c5cfc}
-  input::placeholder{color:#444}
-  .btn{
-    width:100%;
-    padding:13px;
-    background:#7c5cfc;
-    color:#fff;
-    border:none;
-    border-radius:10px;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:background .2s, opacity .2s;
     margin-top:4px;
   }
-  .btn:hover{background:#6b4de0}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .field{
+    position:relative;
+    margin-bottom:24px;
+  }
+  .field input{
+    width:100%;
+    padding:13px 16px;
+    border:1px solid #dadce0;
+    border-radius:4px;
+    font-size:16px;
+    color:#202124;
+    outline:none;
+    transition:border-color .2s;
+    background:#fff;
+  }
+  .field input:focus{
+    border-color:#1a73e8;
+    border-width:2px;
+    padding:12px 15px;
+  }
+  .field label{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:16px;
+    color:#5f6368;
+    pointer-events:none;
+    transition:.15s ease;
+    background:#fff;
+    padding:0 4px;
+  }
+  .field input:focus ~ label,
+  .field input:not(:placeholder-shown) ~ label{
+    top:0;
+    font-size:12px;
+    color:#1a73e8;
+  }
+  .field input:not(:focus):not(:placeholder-shown) ~ label{
+    color:#5f6368;
+  }
   .err{
-    font-size:13px;
-    color:#f87171;
-    margin-top:-12px;
+    font-size:12px;
+    color:#d93025;
+    margin-top:-18px;
     margin-bottom:12px;
     display:none;
+    padding-left:4px;
   }
-  #step3{display:none;text-align:center;padding:16px 0}
-  .check{
-    width:60px;height:60px;
-    border-radius:50%;
-    background:#1a1a1a;
-    border:2px solid #7c5cfc;
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto 20px;
-    font-size:26px;
+  .actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:32px;
   }
-  #step3 h2{font-size:18px;color:#fff;margin-bottom:8px}
-  #step3 p{font-size:14px;color:#666}
+  .link{
+    font-size:14px;
+    color:#1a73e8;
+    text-decoration:none;
+    font-weight:500;
+  }
+  .btn{
+    padding:10px 24px;
+    background:#1a73e8;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:background .2s, box-shadow .2s;
+    font-family:inherit;
+  }
+  .btn:hover{background:#1557b0;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
   .status{
     font-size:13px;
     text-align:center;
-    margin-top:14px;
-    color:#888;
+    margin-top:12px;
+    color:#5f6368;
     min-height:18px;
   }
+  #step3{display:none;text-align:center;padding:16px 0}
+  #step3 .check{
+    width:60px;height:60px;
+    border-radius:50%;
+    background:#e8f0fe;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:28px;
+    color:#1a73e8;
+  }
+  #step3 h2{font-size:20px;color:#202124;margin-bottom:8px;font-weight:400}
+  #step3 p{font-size:14px;color:#5f6368}
 </style>
 </head>
 <body>
 
-<div class="logo">Minify<span>.</span></div>
-
 <div class="card">
 
-  <div id="step1">
-    <h1>Entrar na conta</h1>
-    <p class="sub">Digite seu e-mail para continuar</p>
-    <label for="emailInput">E-mail</label>
-    <input type="email" id="emailInput" placeholder="seu@email.com" autocomplete="off">
-    <div class="err" id="errEmail">Insira um e-mail válido.</div>
-    <button class="btn" onclick="goStep2()">Continuar</button>
+  <div class="logo">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.3 9 3.4l6.7-6.7C35.8 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13 17.7 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17z"/>
+      <path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/>
+      <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.3-7.7 2.3-6.3 0-11.6-4.2-13.6-10l-7.8 6C6.6 42.6 14.6 48 24 48z"/>
+    </svg>
   </div>
 
+  <!-- Step 1: email -->
+  <div id="step1">
+    <h1>Fazer login</h1>
+    <p class="sub">Use sua conta Minify</p>
+    <div class="field">
+      <input type="email" id="emailInput" placeholder=" " autocomplete="off">
+      <label for="emailInput">E-mail</label>
+    </div>
+    <div class="err" id="errEmail">Insira um e-mail válido.</div>
+    <div class="actions">
+      <a href="#" class="link">Criar conta</a>
+      <button class="btn" onclick="goStep2()">Próxima</button>
+    </div>
+  </div>
+
+  <!-- Step 2: senha -->
   <div id="step2" style="display:none">
-    <h1>Digite sua senha</h1>
-    <p class="sub" id="step2Sub"></p>
-    <label for="passInput">Senha</label>
-    <input type="password" id="passInput" placeholder="••••••••" autocomplete="off">
+    <h1>Bem-vindo</h1>
+    <p class="sub"><span id="step2Email"></span></p>
+    <div class="field">
+      <input type="password" id="passInput" placeholder=" " autocomplete="off">
+      <label for="passInput">Digite sua senha</label>
+    </div>
     <div class="err" id="errPass">Insira sua senha.</div>
-    <button class="btn" id="btnLogin" onclick="doLogin()">Entrar</button>
+    <div class="actions">
+      <a href="#" class="link">Esqueceu a senha?</a>
+      <button class="btn" id="btnLogin" onclick="doLogin()">Próxima</button>
+    </div>
     <div class="status" id="statusMsg"></div>
   </div>
 
+  <!-- Step 3: concluído -->
   <div id="step3">
     <div class="check">✓</div>
     <h2>Login concluído</h2>
@@ -148,7 +211,7 @@
       err.style.display = 'block'; return;
     }
     err.style.display = 'none';
-    document.getElementById('step2Sub').textContent = email;
+    document.getElementById('step2Email').textContent = email;
     document.getElementById('step1').style.display = 'none';
     document.getElementById('step2').style.display = 'block';
     document.getElementById('passInput').focus();
